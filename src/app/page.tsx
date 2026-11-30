@@ -47,7 +47,11 @@ export default function Home() {
                 {site.tagline}
               </h1>
               <Rise delay={80}>
-                <p className="speakable-answer mt-6 max-w-[40ch] text-body-l text-on-sand-dim">
+                <p className="mt-5 max-w-[36ch] text-body-l text-balance text-on-sand">
+                  Fund your outdoor media with your own products instead of
+                  cash.
+                </p>
+                <p className="speakable-answer mt-4 max-w-[40ch] text-body-l text-on-sand-dim">
                   We do not own inventory. We plan the outdoor buy across
                   owners, negotiate, run it, and photograph that it ran.
                 </p>

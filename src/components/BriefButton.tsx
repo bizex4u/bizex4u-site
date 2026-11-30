@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Eyebrow, btnClass, type BtnVariant } from "@/components/UI";
 import { site } from "@/lib/site";
 import { submitBrief, briefErrorCopy } from "@/lib/submitBrief";
@@ -39,7 +40,13 @@ export default function BriefButton({
   market?: string;
   location?: string;
 }) {
+  const pathname = usePathname();
   const ref = useRef<HTMLDialogElement>(null);
+  /* Home renders this dialog three times: header, hero, footer. The
+     five-day line stays on the hero brief — the form on the page —
+     and is left off the header and footer copies. */
+  const showPlanLine =
+    pathname !== "/" || (location !== "header" && location !== "footer");
   const [sent, setSent] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -303,9 +310,11 @@ export default function BriefButton({
             </p>
           ) : null}
 
-          <p className="mt-5 border-t border-rule-sand pt-4 text-caption text-on-sand-dim">
-            {site.sla.plan} We reply from {site.email}.
-          </p>
+          {showPlanLine ? (
+            <p className="mt-5 border-t border-rule-sand pt-4 text-caption text-on-sand-dim">
+              {site.sla.plan} We reply from {site.email}.
+            </p>
+          ) : null}
         </form>
         )}
       </dialog>

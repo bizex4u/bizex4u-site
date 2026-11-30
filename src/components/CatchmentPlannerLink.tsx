@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
+import Link from "next/link";
 import { btnClass, type BtnVariant } from "@/components/UI";
+import { site, whatsappHref } from "@/lib/site";
 
 /** Atlas is a separate app. Link out; do not embed it. */
 export const CATCHMENT_PLANNER_HREF = "https://atlas.bizex4u.com/plan";
@@ -112,6 +114,24 @@ export default function CatchmentPlannerLink({
         className={`mt-2 max-w-[40ch] text-body-s leading-snug ${noteClassName}`}
       >
         {CATCHMENT_PLANNER_NOTE}
+      </p>
+      <p
+        className={`mt-1.5 max-w-[46ch] text-caption leading-snug ${noteClassName}`}
+      >
+        Planner slow to open?{" "}
+        <Link href="/contact" className="link-underline">
+          Send us a brief
+        </Link>{" "}
+        or message us on{" "}
+        <a
+          href={whatsappHref(site.phone.whatsappDigits)}
+          target="_blank"
+          rel="noopener"
+          className="link-underline"
+        >
+          WhatsApp
+        </a>
+        .
       </p>
     </div>
   );
